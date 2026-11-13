@@ -6,6 +6,9 @@ learned boundary-dictionary attention.
 
 Repository: [LionelYao/Busemannformer](https://github.com/LionelYao/Busemannformer).
 
+Paper: [BusemannFormer: Horospherical Self-Attention for Hyperbolic Graph Transformers](paper/BusemannFormer.pdf)
+(PDF with references and appendices; checklist omitted).
+
 See [attribution/licensing](NOTICE.md) for attribution and license status.
 
 ## Install and test
