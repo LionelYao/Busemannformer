@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>BusemannFormer | NeurIPS 2026</title>
+<meta name="description" content="BusemannFormer introduces Horospherical Self-Attention: each query selects an ideal-boundary direction and retrieves keys by Busemann depth. NeurIPS 2026.">
+<link rel="canonical" href="https://lionelyao.github.io/Busemannformer/">
+<meta property="og:title" content="BusemannFormer — NeurIPS 2026"><meta property="og:description" content="Horospherical Self-Attention for Hyperbolic Graph Transformers.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://lionelyao.github.io/Busemannformer/assets/overview.png">
+<meta name="citation_title" content="BusemannFormer: Horospherical Self-Attention for Hyperbolic Graph Transformers">
+<meta name="citation_author" content="Youheng Yao"><meta name="citation_author" content="Ziyao Zeng"><meta name="citation_author" content="Wenbo Liao"><meta name="citation_author" content="Tianqi Wang">
+<meta name="citation_publication_date" content="2026/11/20"><meta name="citation_arxiv_id" content="2611.27167"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.27167">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="explorer.js" defer></script><script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+<header class="site-header"><nav class="nav wrap" aria-label="Main navigation">
+<a class="wordmark" href="#top">Busemann<span>Former</span></a>
+<div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+<a class="nav-paper" href="https://arxiv.org/abs/2611.27167">arXiv</a>
+</nav></header>
+<main id="top">
+<section class="hero wrap" aria-labelledby="paper-title">
+<p class="venue">NeurIPS 2026</p>
+<h1 id="paper-title">Busemann<span>Former</span></h1>
+<p class="subtitle">Horospherical Self-Attention<br class="desktop-break"> for Hyperbolic Graph Transformers</p>
+<div class="authors"><span><a href="https://lionelyao.github.io/">Youheng Yao</a><sup>1,*</sup></span><span><a href="https://adonis-galaxy.github.io/homepage/">Ziyao Zeng</a><sup>1,*</sup></span><span>Wenbo Liao<sup>2</sup></span><span>Tianqi Wang<sup>1</sup></span></div>
+<p class="affiliations"><span><sup>1</sup> Yale University</span><span><sup>2</sup> The Chinese University of Hong Kong</span></p>
+<p class="equal">* Equal contribution</p>
+<div class="resources">
+<a class="button primary" href="https://arxiv.org/pdf/2611.27167"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper</a>
+<a class="button" href="https://arxiv.org/abs/2611.27167"><span class="arxiv-icon" aria-hidden="true">aχ</span>arXiv</a>
+<a class="button" href="https://github.com/LionelYao/Busemannformer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>Code</a>
+<a class="button" href="#citation"><span class="quote-icon" aria-hidden="true">“</span>BibTeX</a>
+</div>
+<p class="hero-summary">Attention along a hierarchy—not just between nearby points.</p>
+<p class="hero-description">Each query chooses a boundary direction. The Busemann function turns that direction into an attention score.</p>
+<p class="demo-jump"><a href="#demo">Watch the 30-second demo</a></p>
+</section>
+<section id="overview" class="overview wrap" aria-label="Model overview">
+<figure class="teaser">
+<a href="assets/overview.png" target="_blank" rel="noopener" aria-label="Open overview figure at full size"><img src="assets/overview.png" width="1944" height="809" alt="A Poincaré disk and enlarged region show distance favoring nearby key k1 while HSA favors aligned key k2. The hyperbolic Transformer scores keys with a query-selected boundary direction and Busemann function." fetchpriority="high"></a>
+<figcaption><strong>Nearby is not always aligned.</strong> Distance favors <i>k</i><sub>1</sub>, while HSA favors <i>k</i><sub>2</sub> along the query’s selected direction. HSA is used inside a hyperbolic Transformer; ⊕ denotes spatial addition and lift. <span>Click to enlarge.</span></figcaption>
+</figure>
+</section>
+<section id="demo" class="section wrap" aria-labelledby="demo-heading">
+<div class="section-heading"><p class="eyebrow">30-second demo</p><h2 id="demo-heading">Why hyperbolic space for graph learning?</h2><p>Branches multiply with depth. Hyperbolic space offers room for these hierarchies, and HSA uses the query’s direction to decide which information to collect.</p></div>
+<video class="demo-video" controls playsinline preload="metadata" poster="assets/busemannformer_demo_v4_poster.jpg" width="1920" height="1080" aria-label="Thirty-second BusemannFormer explanation with English narration and captions" aria-describedby="demo-note">
+<source src="assets/busemannformer_demo_30s_v4_narrated.mp4" type="video/mp4">
+<track kind="captions" src="assets/busemannformer_demo_v4_en.vtt" srclang="en" label="English">
+Your browser does not support embedded video. <a href="assets/busemannformer_demo_30s_v4_narrated.mp4">Download the 30-second demo</a>.
+</video>
+<p id="demo-note" class="small-note demo-note">1080p · English narration · optional English captions. The tree and attention weights illustrate the method, not benchmark performance. <a href="assets/busemannformer_demo_30s_v4_narrated.mp4" download>Download MP4</a>.</p>
+<details class="theory"><summary>Read the demo summary</summary><div><p><strong>0–4 s:</strong> BusemannFormer: Horospherical Self-Attention for Hyperbolic Graph Transformers.</p><p><strong>4–10 s:</strong> A binary tree doubles its nodes at each level. Graph learning needs representations that can distinguish these branches.</p><p><strong>10–16 s:</strong> Hyperbolic space provides room for branching hierarchies. Depth extends outward, while different directions separate branches. The Poincaré disk is a compressed map of this space.</p><p><strong>16–24 s:</strong> Each query selects a boundary direction. HSA uses Busemann depth to weight keys along it; both direction and radial depth matter.</p><p><strong>24–30 s:</strong> BusemannFormer combines hyperbolic representations and HSA for graph prediction. The simplified pipeline omits feed-forward layers, norms and residual paths.</p></div></details>
+</section>
+<section id="abstract" class="section prose">
+<p class="eyebrow">Overview</p><h2>Abstract</h2>
+<p>Hyperbolic neural networks excel on hierarchical graph data, yet existing hyperbolic Transformers largely adapt conventional attention without explicitly exploiting the ideal boundary, a geometric structure closely tied to tree hierarchy. We propose <strong>Horospherical Self-Attention (HSA)</strong>: each query selects an ideal-boundary direction and scores keys by their Busemann depth along that direction, yielding a token-to-token hyperbolic attention kernel.</p>
+<p>We establish a flat-limit connection to dot-product attention, characterize score level sets as horospheres, and bound key-side gradients. HSA is integrated into <strong>BusemannFormer</strong>, a fully hyperbolic graph Transformer, with a log-depth variant that uses query depth to modulate attention concentration. We further introduce a finite-boundary-dictionary extension supporting linear-complexity global attention. Experiments on hierarchical and citation graphs show that BusemannFormer-LD outperforms the evaluated baselines on several node-classification benchmarks and achieves competitive performance across diverse graph structures.</p>
+</section>
+<section id="method" class="section method-section"><div class="wrap">
+<div class="section-heading"><p class="eyebrow">The idea</p><h2>A direction becomes an attention score.</h2><p>A query is the representation asking for information; keys are the representations it can attend to. HSA makes the query’s retrieval direction explicit.</p></div>
+<div class="method-steps">
+<article><span class="method-tag">Query</span><h3>Select a direction</h3><p>The query’s spatial component selects a point on the ideal boundary, represented by a unit direction <i>v</i><sub>i</sub>.</p><div class="equation" aria-label="v i equals normalized spatial query">v<sub>i</sub> = q<sub>i,s</sub> / ‖q<sub>i,s</sub>‖</div></article>
+<article><span class="method-tag">Score</span><h3>Measure Busemann depth</h3><p>Keys are scored by signed depth along that direction. Equal-score surfaces are horospheres, rather than spheres centered at the query.</p><div class="equation" aria-label="s i j equals minus tau B v i of k j">s<sub>ij</sub> = −τ B<sub>v<sub>i</sub></sub>(k<sub>j</sub>)</div></article>
+<article><span class="method-tag">Aggregate</span><h3>Attend in hyperbolic space</h3><p>Softmax converts scores into weights. The weighted values are projected onto the hyperboloid and passed through the Transformer.</p><div class="equation" aria-label="a i j equals softmax over j of s i j">a<sub>ij</sub> = softmax<sub>j</sub>(s<sub>ij</sub>)</div></article>
+</div>
+<p class="small-note">The ideal direction formula assumes a nonzero spatial query. The implementation includes a numerical safeguard.</p>
+<div class="explorer-heading"><h3>Try the geometry</h3><p>Rotate the query, then switch between distance and HSA to compare which keys receive attention.</p></div>
+<hsa-explorer><p class="small-note">Enable JavaScript to explore. The overview figure illustrates the same distinction.</p></hsa-explorer>
+<div class="method-detail-grid">
+<article><h3>Log-depth attention</h3><p>BusemannFormer-LD uses query depth to modulate the inverse temperature. It changes attention concentration without changing the ordering of keys for a fixed query.</p><div class="equation small">s<sub>ij</sub><sup>LD</sup> = −τ g(q<sub>i</sub>) B<sub>v<sub>i</sub></sub>(k<sub>j</sub>)</div><p class="small-note">At unit curvature, g(q) = 1 + γ log max(q<sub>0</sub>, 1 + 10<sup>−6</sup>), with γ ≥ 0.</p></article>
+</div>
+<details class="theory"><summary>The geometric foundation</summary><div><p>In the Lorentz model with curvature −c², the Busemann function is</p><div class="equation">B<sub>v</sub>(k) = c<sup>−1</sup> log[c(k<sub>0</sub> − ⟨k<sub>s</sub>,v⟩)].</div><p>Its level sets are horospheres, and along a unit-speed ray toward v, B<sub>v</sub>(γ<sub>v</sub>(t)) = −t. The paper gives key-side gradient bounds and a flat-limit connection to Euclidean directional projection; query-norm scaling yields dot-product scoring. See the theoretical analysis and appendix for assumptions and precise statements.</p></div></details>
+</div></section>
+<section id="results" class="section wrap">
+<div class="section-heading"><p class="eyebrow">Experiments</p><h2>From hierarchical graphs to citation networks.</h2><p>Results reported in the paper. Select a task to inspect the corresponding comparison.</p></div>
+<div class="tab-list" role="tablist" aria-label="Experiment results"><button id="tab-nc" role="tab" aria-selected="true" aria-controls="panel-nc" data-tab="nc">Node classification</button><button id="tab-lp" role="tab" aria-selected="false" aria-controls="panel-lp" data-tab="lp" tabindex="-1">Link prediction</button></div>
+<div id="panel-nc" class="result-panel" role="tabpanel" aria-labelledby="tab-nc" tabindex="0">
+<div class="table-scroll" role="region" aria-label="Node classification results, horizontally scrollable" tabindex="0" data-table="nc"></div>
+<p class="table-note">Bold marks the highest mean in each column. BusemannFormer-LD has the highest mean on Disease, Cora, Citeseer, and PubMed; Hypformer leads on Airport. Configurations and data splits are specified in the paper.</p></div>
+<div id="panel-lp" class="result-panel" role="tabpanel" aria-labelledby="tab-lp" tabindex="0" hidden>
+<div class="table-scroll" role="region" aria-label="Link prediction results, horizontally scrollable" tabindex="0" data-table="lp"></div>
+<p class="table-note">The manuscript combines published reference results and reruns; this is not a uniform matched-protocol comparison. Disease GCN/GAT are independently tuned reruns, while HGCN values are published references. BusemannFormer-LD uses a squared-geodesic Fermi–Dirac decoder. See the paper for experiment details.</p></div>
+<noscript><p>View the full results tables in the <a href="https://arxiv.org/pdf/2611.27167">paper</a>, or enable JavaScript to display them here.</p></noscript>
+</section>
+<section id="code" class="code-section section"><div class="wrap code-grid">
+<div><p class="eyebrow">Get started</p><h2>Explore the implementation.</h2><p>The repository includes directed and bidirectional attention, log-depth modulation, sparse execution, boundary-dictionary attention, and portable training examples.</p><a class="button primary" href="https://github.com/LionelYao/Busemannformer">View repository</a></div>
+<div class="terminal"><div class="terminal-heading">Quick start <span>Python 3.10+</span></div><pre><code>git clone https://github.com/LionelYao/Busemannformer.git
+cd Busemannformer
+# Install PyTorch for your platform first.
+python -m pip install -e '.[test]'
+python -m examples.attention</code></pre><p>See the repository README for data formats and training instructions.</p></div>
+</div></section>
+<section id="citation" class="section prose citation-section">
+<p class="eyebrow">Citation</p><h2>BibTeX</h2><p>If you find this work useful, please cite our paper.</p>
+<div class="bibtex-box"><button class="copy-button" id="copy-citation" type="button">Copy BibTeX</button><pre><code id="bibtex">@misc{yao2026busemannformer,
+  title={BusemannFormer: Horospherical Self-Attention
+         for Hyperbolic Graph Transformers},
+  author={Youheng Yao and Ziyao Zeng and Wenbo Liao
+          and Tianqi Wang},
+  year={2026},
+  eprint={2611.27167},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2611.27167}
+}</code></pre></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer class="footer wrap"><div><a class="wordmark" href="#top">Busemann<span>Former</span></a><p>NeurIPS 2026 · Yale University &amp; The Chinese University of Hong Kong</p></div><div class="footer-links"><a href="https://arxiv.org/abs/2611.27167">Paper</a><a href="https://github.com/LionelYao/Busemannformer">Code</a><a href="mailto:youheng.yao@yale.edu">Contact</a></div></footer>
+</body></html>

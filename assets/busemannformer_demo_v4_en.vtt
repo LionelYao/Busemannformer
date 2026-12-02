@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:03.735
+BusemannFormer uses hyperbolic geometry
+
+00:00:03.755 --> 00:00:05.774
+to learn from hierarchical graphs.
+
+00:00:06.180 --> 00:00:07.930
+As branches multiply,
+
+00:00:07.930 --> 00:00:09.076
+they need more room.
+
+00:00:10.180 --> 00:00:12.730
+Hyperbolic space makes room for branches
+
+00:00:12.730 --> 00:00:15.607
+in different directions. Depth goes outward.
+
+00:00:16.180 --> 00:00:18.955
+Each query chooses a boundary direction.
+
+00:00:18.955 --> 00:00:22.784
+HSA uses Busemann depth to weight keys along it.
+
+00:00:24.180 --> 00:00:27.155
+BusemannFormer uses this attention
+
+00:00:27.155 --> 00:00:29.598
+in a graph transformer to make predictions.
