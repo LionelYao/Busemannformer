@@ -18,7 +18,7 @@
 <header class="site-header"><nav class="nav wrap" aria-label="Main navigation">
 <a class="wordmark" href="#top">Busemann<span>Former</span></a>
 <div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
-<a class="nav-paper" href="https://arxiv.org/abs/2611.27167">arXiv</a>
+<a class="nav-paper" href="https://arxiv.org/pdf/2611.27167">Paper</a>
 </nav></header>
 <main id="top">
 <section class="hero wrap" aria-labelledby="paper-title">
@@ -30,13 +30,12 @@
 <p class="equal">* Equal contribution</p>
 <div class="resources">
 <a class="button primary" href="https://arxiv.org/pdf/2611.27167"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper</a>
-<a class="button" href="https://arxiv.org/abs/2611.27167"><span class="arxiv-icon" aria-hidden="true">aχ</span>arXiv</a>
 <a class="button" href="https://github.com/LionelYao/Busemannformer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>Code</a>
 <a class="button" href="#citation"><span class="quote-icon" aria-hidden="true">“</span>BibTeX</a>
 </div>
 <p class="hero-summary">Attention along a hierarchy—not just between nearby points.</p>
 <p class="hero-description">Each query chooses a boundary direction. The Busemann function turns that direction into an attention score.</p>
-<p class="demo-jump"><a href="#demo">Watch the 30-second demo</a></p>
+<p class="demo-jump"><a href="#demo">Watch the 45-second demo</a></p>
 </section>
 <section id="overview" class="overview wrap" aria-label="Model overview">
 <figure class="teaser">
@@ -45,14 +44,14 @@
 </figure>
 </section>
 <section id="demo" class="section wrap" aria-labelledby="demo-heading">
-<div class="section-heading"><p class="eyebrow">30-second demo</p><h2 id="demo-heading">Why hyperbolic space for graph learning?</h2><p>Branches multiply with depth. Hyperbolic space offers room for these hierarchies, and HSA uses the query’s direction to decide which information to collect.</p></div>
-<video class="demo-video" controls playsinline preload="metadata" poster="assets/busemannformer_demo_v4_poster.jpg" width="1920" height="1080" aria-label="Thirty-second BusemannFormer explanation with English narration and captions" aria-describedby="demo-note">
-<source src="assets/busemannformer_demo_30s_v4_narrated.mp4" type="video/mp4">
-<track kind="captions" src="assets/busemannformer_demo_v4_en.vtt" srclang="en" label="English">
-Your browser does not support embedded video. <a href="assets/busemannformer_demo_30s_v4_narrated.mp4">Download the 30-second demo</a>.
+<div class="section-heading"><p class="eyebrow">45-second demo</p><h2 id="demo-heading">Why bring hierarchy into attention?</h2><p>From categories to individual images, information often forms a hierarchy. See why hyperbolic space suits this structure, what attention does, and how HSA uses boundary directions to choose which information to combine.</p></div>
+<video class="demo-video" controls playsinline preload="metadata" poster="assets/busemannformer_demo_v5_poster.jpg" width="1920" height="1080" aria-label="Forty-five-second BusemannFormer explanation with English narration and on-screen subtitles" aria-describedby="demo-note">
+<source src="assets/busemannformer_demo_45s_v5_narrated.mp4" type="video/mp4">
+<track kind="captions" src="assets/busemannformer_demo_v5_en.vtt" srclang="en" label="English (also on-screen)">
+Your browser does not support embedded video. <a href="assets/busemannformer_demo_45s_v5_narrated.mp4">Download the 45-second demo</a>.
 </video>
-<p id="demo-note" class="small-note demo-note">1080p · English narration · optional English captions. The tree and attention weights illustrate the method, not benchmark performance. <a href="assets/busemannformer_demo_30s_v4_narrated.mp4" download>Download MP4</a>.</p>
-<details class="theory"><summary>Read the demo summary</summary><div><p><strong>0–4 s:</strong> BusemannFormer: Horospherical Self-Attention for Hyperbolic Graph Transformers.</p><p><strong>4–10 s:</strong> A binary tree doubles its nodes at each level. Graph learning needs representations that can distinguish these branches.</p><p><strong>10–16 s:</strong> Hyperbolic space provides room for branching hierarchies. Depth extends outward, while different directions separate branches. The Poincaré disk is a compressed map of this space.</p><p><strong>16–24 s:</strong> Each query selects a boundary direction. HSA uses Busemann depth to weight keys along it; both direction and radial depth matter.</p><p><strong>24–30 s:</strong> BusemannFormer combines hyperbolic representations and HSA for graph prediction. The simplified pipeline omits feed-forward layers, norms and residual paths.</p></div></details>
+<p id="demo-note" class="small-note demo-note">1080p · English narration and on-screen subtitles. Image retrieval is a motivating illustration, not an experiment reported in this paper. <a href="assets/busemannformer_demo_45s_v5_narrated.mp4" download>Download MP4</a>.</p>
+<details class="theory"><summary>Read the demo summary</summary><div><p><strong>0–4 s:</strong> How can Transformers better model hierarchical structure?</p><p><strong>4–11 s:</strong> In an illustrative retrieval hierarchy, Animal branches into Dog and Cat, with many image instances below each category.</p><p><strong>11–20 s:</strong> Hyperbolic space provides room for branches to separate while keeping parent–child links short. The Poincaré disk is a compressed map of this geometry.</p><p><strong>20–28 s:</strong> A Transformer decides which items should share information. Curved representations alone do not explicitly use boundary directions.</p><p><strong>28–40 s:</strong> HSA makes the direction explicit. A query chooses a boundary direction; the Busemann function scores candidates by progress toward it. Softmax converts these scores into attention weights.</p><p><strong>40–45 s:</strong> BusemannFormer integrates this attention into a hyperbolic Transformer. Busemann scoring is the geometric contribution; softmax normalization is a separate step.</p></div></details>
 </section>
 <section id="abstract" class="section prose">
 <p class="eyebrow">Overview</p><h2>Abstract</h2>
