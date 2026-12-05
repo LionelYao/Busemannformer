@@ -95,6 +95,9 @@ figure { margin: 0; }
 
 /* Method: open columns and mathematical notation, not feature cards. */
 .method-section, .code-section { background: var(--pale); border-block: 1px solid #e9eef5; }
+.hsa-introduction { max-width: 850px; margin: 0 0 34px; padding-left: 24px; border-left: 3px solid var(--blue); }
+.hsa-introduction h3 { margin-bottom: 11px; font-size: 23px; }
+.hsa-introduction p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
 .method-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0 0 22px; }
 .method-steps article { display: flex; flex-direction: column; }
 .method-steps article + article { border-left: 1px solid #d7e2ee; padding-left: 28px; }
@@ -144,6 +147,48 @@ tr.ours { background: #eef4fe; color: #244b80; }
 tr.ours td:first-child { font-weight: 650; }
 tr.divider td { border-top: 2px solid #cbd8e7; }
 .table-note { margin: 17px 0 0; max-width: 1000px; }
+
+/* Selected result highlights: the same 70–100 score axis in each panel. */
+.result-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 30px 0 25px; }
+.result-highlight { min-width: 0; border-top: 2px solid #dce5f0; padding-top: 24px; }
+.highlight-heading h3 { font-size: 25px; letter-spacing: -.035em; }
+.highlight-metric { margin: 4px 0 19px; font-size: 15px; color: var(--muted); }
+.highlight-gain { margin: 0; color: var(--blue); font-size: clamp(32px, 3.5vw, 40px); font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.highlight-gain span { font-size: 19px; font-weight: 550; letter-spacing: -.015em; }
+.highlight-gain-note { margin: 5px 0 23px; color: var(--muted); font-size: 14px; }
+.highlight-plot svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; font-size: 18px; font-variant-numeric: tabular-nums; }
+.plot-grid line { stroke: #e1e7ef; stroke-width: 1; }
+.plot-connector { stroke: #a9bcda; stroke-width: 2; stroke-dasharray: 3 4; }
+.plot-baseline { stroke: #718198; fill: #718198; stroke-width: 2; }
+.plot-ours { stroke: var(--blue); fill: var(--blue); stroke-width: 2; }
+.plot-baseline-label { fill: #52667e; }
+.plot-ours-label { fill: var(--blue); font-weight: 650; }
+.plot-mean { font-weight: 650; }
+.plot-axis, .plot-axis-label { fill: #52667e; }
+.results-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 25px; color: var(--muted); font-size: 14px; }
+.results-legend > span { display: inline-flex; align-items: center; gap: 9px; }
+.legend-ours, .legend-baseline { display: inline-block; width: 10px; height: 10px; flex: 0 0 10px; }
+.legend-ours { background: var(--blue); border-radius: 50%; }
+.legend-baseline { background: #718198; }
+.results-context, .results-note, .results-source { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 970px; }
+.results-context a, .results-source a { white-space: normal; }
+.results-note { margin: 20px 0 9px; }
+.results-source { margin: 0; }
+@media (max-width: 1040px) {
+  .result-highlights { grid-template-columns: 1fr; gap: 25px; }
+  .result-highlight { display: grid; grid-template-columns: minmax(170px, .6fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 25px; }
+  .highlight-gain-note { margin-bottom: 0; }
+  .highlight-plot { max-width: 440px; justify-self: end; width: 100%; }
+}
+@media (max-width: 600px) {
+  .result-highlight { grid-template-columns: 1fr; gap: 25px; }
+  .highlight-heading { display: grid; grid-template-columns: 1fr auto; gap: 2px 15px; align-items: baseline; }
+  .highlight-heading h3 { grid-column: 1; grid-row: 1; }
+  .highlight-metric { grid-column: 1; grid-row: 2; margin: 0; }
+  .highlight-gain { grid-column: 2; grid-row: 1; font-size: 32px; }
+  .highlight-gain-note { grid-column: 2; grid-row: 2; margin: 0; text-align: right; }
+  .highlight-plot { justify-self: center; max-width: 440px; }
+}
 
 /* Reproducible resources and citation. */
 .code-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }

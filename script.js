@@ -17,18 +17,43 @@ lp: {caption:'Link prediction · test ROC-AUC (%)', headers:['Model','Disease','
 ], ownRows:[4,5]}
 };
 for(const [key,data] of Object.entries(resultData)){
-  const table=document.createElement('table');
-  const caption=table.createCaption();caption.textContent=data.caption;
-  const head=table.createTHead().insertRow();
-  data.headers.forEach(text=>{const th=document.createElement('th');th.scope='col';th.textContent=text;head.append(th)});
-  const body=table.createTBody();
-  data.rows.forEach((row,i)=>{const tr=body.insertRow();if(data.ownRows.includes(i))tr.classList.add('ours');if(data.divider===i)tr.classList.add('divider');
-    row.forEach((text,j)=>{const cell=document.createElement(j?'td':'th');if(!j)cell.scope='row';if(data.best?.some(([r,c])=>r===i&&c===j)){const strong=document.createElement('strong');strong.textContent=text;cell.append(strong)}else cell.textContent=text;tr.append(cell)})});
-  document.querySelector('[data-table="'+key+'"]').append(table);
+  if(key!=='nc')continue;
+  const host=document.getElementById('result-highlights');
+  if(!host)continue;
+  // Select benchmarks, not a weaker comparator: use the highest-mean baseline
+  // among every non-BusemannFormer model evaluated in the paper on each task.
+  for(const column of [1,5,3]){
+    const [dataset,metricLabel]=data.headers[column].split(' · ');
+    const metric=metricLabel==='Acc.'?'Accuracy':'Macro-F1';
+    const ownRow=data.rows[data.ownRows[0]];
+    const baseline=data.rows.filter((_,i)=>!data.ownRows.includes(i))
+      .reduce((best,row)=>parseFloat(row[column])>parseFloat(best[column])?row:best);
+    const parse=value=>value.split(' ± ').map(Number);
+    const [ownMean,ownSD]=parse(ownRow[column]);
+    const [baseMean,baseSD]=parse(baseline[column]);
+    const gain=(ownMean-baseMean).toFixed(2);
+    const slug=dataset.toLowerCase();
+    const article=document.createElement('article');
+    article.className='result-highlight';
+    article.dataset.dataset=dataset;
+    article.dataset.gain=gain;
+    article.setAttribute('aria-labelledby',`highlight-${slug}`);
+    const x=value=>20+(value-70)/30*310;
+    const whisker=(mean,sd,y,kind)=>`<g class="plot-${kind}"><line x1="${x(mean-sd)}" y1="${y}" x2="${x(mean+sd)}" y2="${y}"/><line x1="${x(mean-sd)}" y1="${y-5}" x2="${x(mean-sd)}" y2="${y+5}"/><line x1="${x(mean+sd)}" y1="${y-5}" x2="${x(mean+sd)}" y2="${y+5}"/>${kind==='ours'?`<circle cx="${x(mean)}" cy="${y}" r="5.5"/>`:`<rect x="${x(mean)-5}" y="${y-5}" width="10" height="10"/>`}</g>`;
+    const description=`${dataset}, ${metric}. BusemannFormer-LD: ${ownMean.toFixed(2)} ± ${ownSD.toFixed(2)} percent. Strongest evaluated baseline, ${baseline[0]}: ${baseMean.toFixed(2)} ± ${baseSD.toFixed(2)} percent. Mean gain: ${gain} percentage points. Whiskers show one population standard deviation over ten runs. Score axis spans 70 to 100 percent; it does not start at zero.`;
+    article.innerHTML=`<div class="highlight-heading"><h3 id="highlight-${slug}">${dataset}</h3><p class="highlight-metric">${metric}</p><p class="highlight-gain">+${gain}<span> pp</span></p><p class="highlight-gain-note">higher mean score</p></div>
+      <figure class="highlight-plot"><svg viewBox="0 0 350 232" role="img" aria-labelledby="plot-title-${slug} plot-desc-${slug}" xmlns="http://www.w3.org/2000/svg"><title id="plot-title-${slug}">${dataset}: +${gain} percentage points</title><desc id="plot-desc-${slug}">${description}</desc>
+      <g class="plot-grid">${[70,80,90,100].map(tick=>`<line x1="${x(tick)}" y1="44" x2="${x(tick)}" y2="164"/>`).join('')}</g>
+      <line class="plot-connector" x1="${x(baseMean)}" y1="61" x2="${x(ownMean)}" y2="143"/>
+      <text class="plot-baseline-label" x="20" y="26">${baseline[0]}</text><text class="plot-mean plot-baseline-label" x="330" y="26" text-anchor="end">${baseMean.toFixed(2)}%</text>
+      ${whisker(baseMean,baseSD,61,'baseline')}
+      <text class="plot-ours-label" x="20" y="108">BusemannFormer-LD</text><text class="plot-mean plot-ours-label" x="330" y="108" text-anchor="end">${ownMean.toFixed(2)}%</text>
+      ${whisker(ownMean,ownSD,143,'ours')}
+      <g class="plot-axis">${[70,80,90,100].map(tick=>`<text x="${x(tick)}" y="187" text-anchor="middle">${tick}</text>`).join('')}</g>
+      <text class="plot-axis-label" x="175" y="222" text-anchor="middle">Score (%) · axis 70–100</text></svg></figure>`;
+    host.append(article);
+  }
 }
-const tabs=[...document.querySelectorAll('[role="tab"]')];
-function activateTab(tab){for(const item of tabs){const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected}}
-tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activateTab(tab));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();activateTab(tabs[next]);tabs[next].focus()}})});
 const copyButton=document.getElementById('copy-citation');
 copyButton.addEventListener('click',async()=>{
   const text=document.getElementById('bibtex').textContent.trim(),status=document.getElementById('copy-status');
