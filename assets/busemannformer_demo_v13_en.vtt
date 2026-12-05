@@ -1,0 +1,69 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:03.508
+How can Transformers better model
+hierarchical structure?
+
+00:00:04.180 --> 00:00:06.205
+Imagine image retrieval:
+
+00:00:06.205 --> 00:00:08.580
+animals branch into dogs and cats,
+
+00:00:08.580 --> 00:00:09.909
+with many pictures below.
+
+00:00:11.180 --> 00:00:14.480
+Hyperbolic space gives branches room to
+spread apart
+
+00:00:14.480 --> 00:00:17.105
+while keeping parent-child links short,
+
+00:00:17.105 --> 00:00:19.759
+so growing hierarchies need not crowd
+together.
+
+00:00:20.180 --> 00:00:22.940
+Hyperbolic distance measures closeness,
+
+00:00:22.940 --> 00:00:24.990
+but does not by itself specify
+
+00:00:24.990 --> 00:00:27.178
+which hierarchical direction to follow.
+
+00:00:28.180 --> 00:00:29.955
+The Busemann function measures
+
+00:00:29.955 --> 00:00:33.280
+a candidate’s depth along a chosen
+direction,
+
+00:00:33.280 --> 00:00:35.809
+rather than simply how close it is to
+the query.
+
+00:00:37.180 --> 00:00:41.780
+We propose Horospherical Self-Attention,
+or HSA.
+
+00:00:41.780 --> 00:00:44.035
+Each item selects a direction.
+
+00:00:44.190 --> 00:00:47.415
+The negative Busemann value scores
+candidates:
+
+00:00:47.415 --> 00:00:48.990
+greater directional progress
+
+00:00:48.990 --> 00:00:50.722
+means a higher attention score.
+
+00:00:51.180 --> 00:00:53.755
+On hierarchical and citation graphs,
+
+00:00:53.755 --> 00:00:56.910
+our model delivers strong
+node-classification results.
