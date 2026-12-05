@@ -35,7 +35,7 @@
 </div>
 <p class="hero-summary">Attention along a hierarchy—not just between nearby points.</p>
 <p class="hero-description">A graph Transformer that learns hierarchies by considering direction and depth—not just how close nodes are.</p>
-<p class="demo-jump"><a href="#demo">Watch the 50-second demo</a></p>
+<p class="demo-jump"><a href="#demo">Watch the 55-second demo</a></p>
 </section>
 <section id="overview" class="overview wrap" aria-label="Model overview">
 <figure class="teaser">
@@ -44,22 +44,22 @@
 </figure>
 </section>
 <section id="demo" class="section wrap" aria-labelledby="demo-heading">
-<div class="section-heading"><p class="eyebrow">50-second demo</p><h2 id="demo-heading">Why bring hierarchy into attention?</h2><p>From categories to individual images, information often forms a hierarchy. See why hyperbolic space suits this structure, then see how the Busemann function measures directional depth and how HSA uses it to score candidate items.</p></div>
-<video class="demo-video" controls playsinline preload="metadata" poster="assets/busemannformer_demo_v17_poster.jpg" width="1920" height="1080" aria-label="Fifty-second BusemannFormer explanation with a visual Busemann-function example, gains over GCN, English narration, on-screen subtitles and a closing paper, author and poster-session card" aria-describedby="demo-note">
-<source src="assets/busemannformer_demo_50s_v17_narrated.mp4" type="video/mp4">
-<track kind="captions" src="assets/busemannformer_demo_v17_en.vtt" srclang="en" label="English (also on-screen)">
-Your browser does not support embedded video. <a href="assets/busemannformer_demo_50s_v17_narrated.mp4">Download the 50-second demo</a>.
+<div class="section-heading"><p class="eyebrow">55-second demo</p><h2 id="demo-heading">Why bring hierarchy into attention?</h2><p>From categories to individual images, information often forms a hierarchy. See why hyperbolic space suits this structure, then see how the Busemann function measures directional depth and how HSA uses it to score candidate items.</p></div>
+<video class="demo-video" controls playsinline preload="metadata" poster="assets/busemannformer_demo_v18_poster.jpg" width="1920" height="1080" aria-label="Fifty-five-second BusemannFormer explanation with a visual Busemann-function example, gains over GCN, English narration, on-screen subtitles and a closing paper, author and poster-session card" aria-describedby="demo-note">
+<source src="assets/busemannformer_demo_55s_v18_narrated.mp4" type="video/mp4">
+<track kind="captions" src="assets/busemannformer_demo_v18_en.vtt" srclang="en" label="English (also on-screen)">
+Your browser does not support embedded video. <a href="assets/busemannformer_demo_55s_v18_narrated.mp4">Download the 55-second demo</a>.
 </video>
-<p id="demo-note" class="small-note demo-note">1080p · English narration and on-screen subtitles. Image retrieval is a motivating illustration, not an experiment reported in this paper. <a href="assets/busemannformer_demo_50s_v17_narrated.mp4" download>Download MP4</a>.</p>
+<p id="demo-note" class="small-note demo-note">1080p · English narration and on-screen subtitles. Image retrieval is a motivating illustration, not an experiment reported in this paper. <a href="assets/busemannformer_demo_55s_v18_narrated.mp4" download>Download MP4</a>.</p>
 <details class="theory"><summary>Read the demo summary</summary><div>
-<p><strong>0–3.3 s:</strong> How can Transformers better model hierarchical structure?</p>
-<p><strong>3.3–8.2 s:</strong> In an illustrative retrieval hierarchy, Animal branches into Dog and Cat, with many image instances below each category.</p>
-<p><strong>8.2–15.6 s:</strong> Hyperbolic space provides room for branches to separate while keeping parent–child links short. The Poincaré disk is a compressed map of this geometry.</p>
-<p><strong>15.6–21.3 s:</strong> A Transformer decides which items should share information. Hyperbolic distance measures closeness, but does not by itself specify which hierarchical direction to follow.</p>
-<p><strong>21.3–29.1 s:</strong> We resolve this point using the Busemann function, which measures a candidate’s depth along a chosen direction, rather than simply how close it is to the query. Its original geodesic-limit formula appears on screen without being read aloud.</p>
-<p><strong>29.1–40.2 s:</strong> Each query selects a direction, and the Busemann function gives higher attention scores to candidates that make greater progress along it. This gives us Horospherical Self-Attention, or HSA. The geometry animation rotates the query and its selected direction while three candidate keys stay fixed; their attention weights update continuously.</p>
-<p><strong>40.2–45.9 s:</strong> All five datasets use the same GCN baseline. Large numeric highlights show BusemannFormer gains in mean test score: Disease +13.09 pp (macro-F1), Airport +7.66 pp, Cora +2.27 pp, Citeseer +0.22 pp, and PubMed +6.93 pp (accuracy). All values are over ten runs; pp means percentage points. The narration says: “BusemannFormer improves over the GCN baseline across different datasets.”</p>
-<p><strong>45.9–50 s:</strong> Closing card: paper title, Youheng Yao, Ziyao Zeng, Wenbo Liao and Tianqi Wang, affiliations, equal contribution, and “NeurIPS 2026.” Poster: Wednesday, December 9, 5–8 PM AEDT, Sydney, Hall 1–4, S4424.</p>
+<p><strong>0–3.6 s:</strong> How can Transformers better model hierarchical structure?</p>
+<p><strong>3.6–9 s:</strong> In an illustrative retrieval hierarchy, Animal branches into Dog and Cat, with many image instances below each category.</p>
+<p><strong>9–17.1 s:</strong> Hyperbolic space provides room for branches to separate while keeping parent–child links short. The Poincaré disk is a compressed map of this geometry.</p>
+<p><strong>17.1–23.4 s:</strong> A Transformer decides which items should share information. Hyperbolic distance measures closeness, but does not by itself specify which hierarchical direction to follow.</p>
+<p><strong>23.4–32 s:</strong> We resolve this point using the Busemann function, which measures a candidate’s depth along a chosen direction, rather than simply how close it is to the query. Its original geodesic-limit formula appears on screen without being read aloud.</p>
+<p><strong>32–44.2 s:</strong> Each query selects a direction, and the Busemann function gives higher attention scores to candidates that make greater progress along it. This gives us Horospherical Self-Attention. The geometry animation rotates the query and its selected direction while three candidate keys stay fixed; their attention weights update continuously.</p>
+<p><strong>44.2–50.5 s:</strong> All five datasets use the same GCN baseline. Large numeric highlights show BusemannFormer gains in mean test score: Disease +13.09 pp (macro-F1), Airport +7.66 pp, Cora +2.27 pp, Citeseer +0.22 pp, and PubMed +6.93 pp (accuracy). All values are over ten runs; pp means percentage points. The narration says: “BusemannFormer improves over the GCN baseline across different datasets.”</p>
+<p><strong>50.5–55 s:</strong> Closing card: paper title, Youheng Yao, Ziyao Zeng, Wenbo Liao and Tianqi Wang, affiliations, equal contribution, and “NeurIPS 2026.” Poster: Wednesday, December 9, 5–8 PM AEDT, Sydney, Hall 1–4, S4424.</p>
 </div></details>
 </section>
 <section id="abstract" class="section prose">
